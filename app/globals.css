@@ -1,20 +1,419 @@
 
 @import "tailwindcss";
 
+/* ========================================
+   FUTURISTIC EMERALD DESIGN SYSTEM
+======================================== */
+
 :root {
-  --background: #FFF8F0;
-  --foreground: #263238;
+  --background: #030907;
+  --foreground: #e8f5ed;
+
+  --surface: #091610;
+  --surface-light: #10251a;
+
+  --primary: #00e887;
+  --primary-light: #63ffb2;
+  --primary-dark: #008f55;
+
+  --muted: #9bb5a5;
+  --border: rgba(0, 232, 135, 0.2);
+
+  --glow: 0 0 25px rgba(0, 232, 135, 0.25);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  background: var(--background);
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(0, 232, 135, 0.09),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 45%,
+      rgba(0, 143, 85, 0.08),
+      transparent 35%
+    ),
+    var(--background);
+
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   DIGITAL GRID BACKGROUND
+======================================== */
+
+.digital-grid {
+  background-image:
+    linear-gradient(
+      rgba(0, 232, 135, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 232, 135, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+  animation: gridMove 25s linear infinite;
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 55px 55px;
+  }
+}
+
+/* ========================================
+   GLOW EFFECTS
+======================================== */
+
+.green-glow {
+  box-shadow: var(--glow);
+}
+
+.green-text-glow {
+  text-shadow: 0 0 18px rgba(0, 232, 135, 0.55);
+}
+
+.glow-border {
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glow-border:hover {
+  border-color: var(--primary);
+  box-shadow: var(--glow);
+}
+
+/* ========================================
+   FLOATING LIGHT EFFECTS
+======================================== */
+
+.floating {
+  animation: floating 6s ease-in-out infinite;
+}
+
+.floating-slow {
+  animation: floating 9s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    box-shadow: 0 0 10px rgba(0, 232, 135, 0.15);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(0, 232, 135, 0.4);
+  }
+}
+
+/* ========================================
+   ENTRANCE ANIMATIONS
+======================================== */
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease both;
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.9s ease both;
+}
+
+.animate-slide-right {
+  animation: slideRight 0.9s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   PROJECT CARD INTERACTIONS
+======================================== */
+
+.project-card {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 37, 26, 0.95),
+    rgba(5, 15, 10, 0.98)
+  );
+
+  border: 1px solid var(--border);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(0, 232, 135, 0.12);
+}
+
+/* ========================================
+   BUTTON INTERACTIONS
+======================================== */
+
+.btn-primary {
+  background: var(--primary);
+  color: #031009;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(0, 232, 135, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary-light);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 232, 135, 0.1);
+  box-shadow: var(--glow);
+}
+
+/* ========================================
+   LINKS AND SELECTION
+======================================== */
+
+a {
+  transition: color 0.3s ease;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--primary);
+  color: #030907;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030907;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #126b43;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* ========================================
+   INFINITE FUTURISTIC PROJECT CAROUSEL
+======================================== */
+
+.projects-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 25px 0 45px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4%,
+    black 96%,
+    transparent
+  );
+}
+
+.projects-track {
+  display: flex;
+  width: max-content;
+  animation: projectScroll 40s linear infinite;
+  will-change: transform;
+}
+
+.projects-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+.project-item {
+  width: 340px;
+  flex-shrink: 0;
+}
+
+/* Pause when cursor enters the project area */
+.projects-marquee:hover .projects-track,
+.projects-marquee:focus-within .projects-track {
+  animation-play-state: paused;
+}
+
+/* Seamless movement across both duplicated groups */
+@keyframes projectScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .project-item {
+    width: 285px;
+  }
+
+  .projects-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .projects-track {
+    animation-duration: 35s;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .projects-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .projects-track {
+    animation: none !important;
+    transform: none;
+  }
 }
