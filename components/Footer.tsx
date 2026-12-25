@@ -6,9 +6,6 @@ export default function Footer() {
         <p className="text-sm text-slate-200">
           Copyright &copy; 2026 | Samuel Opeoluwa Awe | All rights reserved.
         </p>
-        <p className="text-sm text-orange-300 mt-2">
-          Built with Next.js and Tailwind CSS
-        </p>
       </div>
     </footer>
   );
